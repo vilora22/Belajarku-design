@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarKu — Statistik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFE600',
+        'on-primary': '#000000',
+        'secondary': '#38BDF8',
+        'on-secondary': '#000000',
+        'tertiary': '#FF90E8',
+        'on-tertiary': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'background': '#FFFDF5',
+        'on-background': '#000000',
+        'surface-variant': '#F4F1EA',
+        'on-surface-variant': '#3F3F46',
+        'outline': '#000000',
+        'outline-muted': '#A1A1AA',
+        'success': '#A3E635',
+        'on-success': '#000000',
+        'danger': '#FF6B6B',
+        'on-danger': '#000000',
+        'warning': '#FB923C',
+        'on-warning': '#000000',
+        'notes': '#C084FC',
+        'on-notes': '#000000',
+        'snackbar': '#000000',
+        'on-snackbar': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'button': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    .nb-dot-bg {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#00000024 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .nb-card {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow {
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow-active {
+      box-shadow: 6px 6px 0 #000000;
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .nb-header-border {
+      border-bottom: 3px solid #000000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nb-btn, * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="nb-dot-bg text-on-background font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- APP SHELL: Persistent Header (72px) -->
+  <header class="bg-surface nb-header-border sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl min-h-[72px] flex flex-wrap items-center justify-between gap-gutter-base py-gutter-sm">
+      <a href="#dashboard" class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 bg-primary border-2 border-outline rounded-button nb-shadow flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-on-primary"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md leading-none" data-design-text-token="headline-md">BelajarKu</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Senin, 21 Des 2026</span>
+        </div>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono nb-shadow">
+          <i data-lucide="flame" aria-hidden="true" class="w-4 h-4"></i>
+          <span class="font-mono text-mono-md" data-design-text-token="mono-md">7 hari</span>
+        </span>
+
+        <div class="flex items-center gap-gutter-md bg-surface border-2 border-outline rounded-button px-gutter-md py-gutter-xs nb-shadow">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm leading-none tabular-nums" data-design-text-token="mono-sm">Level 4 · 1240 XP</span>
+            <div class="w-32 h-2.5 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-primary w-3/4 border-r-2 border-outline"></div>
+            </div>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bisukan suara" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="volume-2" class="w-5 h-5"></i>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pengaturan" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP SHELL: 5 Sticker Navigation Tabs (Statistik Active) -->
+  <nav aria-label="Navigasi utama" class="max-w-[1200px] mx-auto px-gutter-xl pt-gutter-xl pb-gutter-base">
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" class="flex flex-wrap items-center gap-gutter-md">
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="layout-dashboard" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard &amp; To-Do</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="book-open" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Kosakata &amp; SRS</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="gamepad-2" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Game Zone</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="notebook-pen" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Materi &amp; Note</span>
+      </button>
+
+      <button role="tab" aria-selected="true" tabindex="0" class="h-11 px-gutter-base bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow-active nb-btn inline-flex items-center gap-gutter-sm font-label">
+        <i data-lucide="bar-chart-3" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Statistik</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-[1200px] mx-auto px-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+    <!-- 1. Row of 5 Stat Tiles -->
+    <section aria-label="Ringkasan statistik belajar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-base items-stretch">
+      <article class="bg-primary text-on-primary nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Streak</span>
+          <i data-lucide="flame" aria-hidden="true" class="w-5 h-5"></i>
+        </div>
+        <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">7 hari</span>
+      </article>
+
+      <article class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Level 4</span>
+          <i data-lucide="zap" aria-hidden="true" class="w-5 h-5"></i>
+        </div>
+        <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">1240 XP</span>
+      </article>
+
+      <article class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Tugas Selesai</span>
+          <i data-lucide="check-square" aria-hidden="true" class="w-5 h-5"></i>
+        </div>
+        <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">38</span>
+      </article>
+
+      <article class="bg-success text-on-success nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Kata Dikuasai</span>
+          <i data-lucide="award" aria-hidden="true" class="w-5 h-5"></i>
+        </div>
+        <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">96</span>
+      </article>
+
+      <article class="bg-secondary text-on-secondary nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full col-span-2 sm:col-span-1">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Review Hari Ini</span>
+          <i data-lucide="repeat" aria-hidden="true" class="w-5 h-5"></i>
+        </div>
+        <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">32</span>
+      </article>
+    </section>
+
+    <!-- 2. Weekly XP Bar Chart (8 cols) + Word Status Breakdown (4 cols) -->
+    <section aria-label="Grafik XP mingguan dan status kosakata" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+      <!-- Weekly XP Bar Chart (8 cols) -->
+      <article class="lg:col-span-8 bg-surface text-on-surface nb-card rounded p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Perolehan XP Mingguan</h2>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Senin 15 Des — Minggu 21 Des 2026</span>
+          </div>
+          <span class="px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+            Total: 1.040 XP
+          </span>
+        </div>
+
+        <!-- Flat Black-Bordered Bars (Sen to Min) -->
+        <div class="grid grid-cols-7 gap-gutter-md items-end h-52 pt-gutter-lg border-b-2 border-outline pb-gutter-sm">
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">140</span>
+            <div class="w-full bg-secondary border-2 border-outline rounded-t-sm h-[58%]"></div>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Sen</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">95</span>
+            <div class="w-full bg-secondary border-2 border-outline rounded-t-sm h-[40%]"></div>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Sel</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">180</span>
+            <div class="w-full bg-secondary border-2 border-outline rounded-t-sm h-[76%]"></div>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Rab</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">120</span>
+            <div class="w-full bg-secondary border-2 border-outline rounded-t-sm h-[50%]"></div>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Kam</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">160</span>
+            <div class="w-full bg-secondary border-2 border-outline rounded-t-sm h-[68%]"></div>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Jum</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">210</span>
+            <div class="w-full bg-primary border-2 border-outline rounded-t-sm h-[88%]"></div>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Sab</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">135</span>
+            <div class="w-full bg-secondary border-2 border-outline rounded-t-sm h-[56%]"></div>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Min</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Word Status Breakdown (4 cols) -->
+      <article class="lg:col-span-4 bg-surface text-on-surface nb-card rounded p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Status Kosakata</h2>
+          <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">182 kata</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Baru -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-gutter-sm py-0.5 bg-surface text-on-surface border-2 border-outline rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">Baru</span>
+              <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">34 (19%)</span>
+            </div>
+            <div class="w-full h-4 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-surface w-[19%] border-r-2 border-outline"></div>
+            </div>
+          </div>
+
+          <!-- Belajar -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-gutter-sm py-0.5 bg-primary text-on-primary border-2 border-outline rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">Belajar</span>
+              <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">52 (28%)</span>
+            </div>
+            <div class="w-full h-4 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-primary w-[28%] border-r-2 border-outline"></div>
+            </div>
+          </div>
+
+          <!-- Dikuasai -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-gutter-sm py-0.5 bg-success text-on-success border-2 border-outline rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">Dikuasai</span>
+              <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">96 (53%)</span>
+            </div>
+            <div class="w-full h-4 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-success w-[53%] border-r-2 border-outline"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-surface-variant border-2 border-outline rounded p-gutter-md flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Retensi SRS</span>
+          <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">89%</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 3. Activity Heatmap of 12 Weeks -->
+    <section aria-label="Peta aktivitas belajar 12 minggu" class="bg-surface text-on-surface nb-card rounded p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Aktivitas 12 Minggu Terakhir</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">64 hari aktif · rata-rata 28 review/hari</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Sedikit</span>
+          <span class="w-4 h-4 bg-surface-variant border border-outline rounded-sm"></span>
+          <span class="w-4 h-4 bg-primary border border-outline rounded-sm"></span>
+          <span class="w-4 h-4 bg-secondary border border-outline rounded-sm"></span>
+          <span class="w-4 h-4 bg-success border border-outline rounded-sm"></span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Banyak</span>
+        </div>
+      </div>
+
+      <!-- 12 Weeks x 7 Days Grid -->
+      <div id="heatmap-grid" class="grid grid-cols-12 gap-gutter-xs overflow-x-auto py-gutter-xs" aria-label="Grid 12 minggu"></div>
+    </section>
+
+    <!-- 4. High Score Table of 5 Games -->
+    <section aria-label="Tabel skor tertinggi Game Zone" class="bg-surface text-on-surface nb-card rounded overflow-hidden">
+      <div class="bg-tertiary text-on-tertiary border-b-[3px] border-outline px-gutter-xl py-gutter-md flex items-center justify-between">
+        <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Rekor Tertinggi Game Zone</h2>
+        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">5 Mode Permainan</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-variant border-b-2 border-outline">
+              <th class="px-gutter-xl py-gutter-md font-label text-label-sm uppercase" data-design-text-token="label-sm">Mode Game</th>
+              <th class="px-gutter-xl py-gutter-md font-label text-label-sm uppercase" data-design-text-token="label-sm">Skor / Rekor</th>
+              <th class="px-gutter-xl py-gutter-md font-label text-label-sm uppercase" data-design-text-token="label-sm">Akurasi</th>
+              <th class="px-gutter-xl py-gutter-md font-label text-label-sm uppercase" data-design-text-token="label-sm">Terakhir Dimainkan</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y-2 divide-outline">
+            <tr>
+              <td class="px-gutter-xl py-gutter-md font-headline text-title-md" data-design-text-token="title-md">Flashcard 3D</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">24 kartu</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">92%</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">21 Des 2026</td>
+            </tr>
+            <tr>
+              <td class="px-gutter-xl py-gutter-md font-headline text-title-md" data-design-text-token="title-md">Speed Quiz</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">1.480 XP</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">88%</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">21 Des 2026</td>
+            </tr>
+            <tr>
+              <td class="px-gutter-xl py-gutter-md font-headline text-title-md" data-design-text-token="title-md">Match Pairs</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">00:34</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">94%</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">20 Des 2026</td>
+            </tr>
+            <tr>
+              <td class="px-gutter-xl py-gutter-md font-headline text-title-md" data-design-text-token="title-md">Dikte &amp; Ejaan</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">950 XP</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">95%</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">19 Des 2026</td>
+            </tr>
+            <tr>
+              <td class="px-gutter-xl py-gutter-md font-headline text-title-md" data-design-text-token="title-md">Isi Bagian Kosong</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">1.120 XP</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">85%</td>
+              <td class="px-gutter-xl py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">18 Des 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Empty State Preview -->
+    <section aria-label="Pratinjau state kosong statistik" class="flex flex-col gap-gutter-sm">
+      <span class="self-start px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface-variant border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+        State Kosong
+      </span>
+
+      <div class="bg-surface text-on-surface nb-card rounded p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="w-14 h-14 bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow flex items-center justify-center shrink-0">
+            <i data-lucide="bar-chart-3" aria-hidden="true" class="w-7 h-7"></i>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Belum ada aktivitas</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Selesaikan tugas, review kosakata, atau mainkan Game Zone untuk melihat statistik belajarmu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const heatmap = document.getElementById('heatmap-grid');
+    if (heatmap) {
+      const levels = ['bg-surface-variant', 'bg-primary', 'bg-secondary', 'bg-success'];
+      const pattern = [
+        0, 1, 2, 1, 3, 2, 1,
+        1, 2, 3, 2, 1, 0, 2,
+        2, 3, 1, 2, 3, 3, 1,
+        0, 1, 1, 2, 2, 3, 2,
+        1, 2, 3, 3, 2, 1, 0,
+        2, 1, 0, 2, 3, 2, 3,
+        3, 2, 1, 3, 2, 2, 1,
+        1, 0, 2, 2, 3, 3, 2,
+        2, 3, 2, 1, 2, 3, 3,
+        1, 2, 3, 2, 1, 2, 2,
+        2, 3, 3, 1, 2, 3, 3,
+        3, 2, 2, 3, 3, 3, 2
+      ];
+      for (let w = 0; w < 12; w++) {
+        const col = document.createElement('div');
+        col.className = 'flex flex-col gap-gutter-xs';
+        for (let d = 0; d < 7; d++) {
+          const cell = document.createElement('span');
+          const lvl = pattern[w * 7 + d];
+          cell.className = `w-full h-5 ${levels[lvl]} border-2 border-outline rounded-sm`;
+          col.appendChild(cell);
+        }
+        heatmap.appendChild(col);
+      }
+    }
+  </script>
+
+
+</body></html>

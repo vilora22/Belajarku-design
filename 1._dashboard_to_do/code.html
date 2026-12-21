@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarKu — Dashboard &amp; To-Do</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFE600',
+        'on-primary': '#000000',
+        'secondary': '#38BDF8',
+        'on-secondary': '#000000',
+        'tertiary': '#FF90E8',
+        'on-tertiary': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'background': '#FFFDF5',
+        'on-background': '#000000',
+        'surface-variant': '#F4F1EA',
+        'on-surface-variant': '#3F3F46',
+        'outline': '#000000',
+        'outline-muted': '#A1A1AA',
+        'success': '#A3E635',
+        'on-success': '#000000',
+        'danger': '#FF6B6B',
+        'on-danger': '#000000',
+        'warning': '#FB923C',
+        'on-warning': '#000000',
+        'notes': '#C084FC',
+        'on-notes': '#000000',
+        'snackbar': '#000000',
+        'on-snackbar': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'button': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    .nb-dot-bg {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#00000024 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .nb-card {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow {
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow-active {
+      box-shadow: 6px 6px 0 #000000;
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .nb-header-border {
+      border-bottom: 3px solid #000000;
+    }
+    .nb-striped-yellow {
+      background-color: #FFE600;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #FFE600,
+        #FFE600 8px,
+        #F5D800 8px,
+        #F5D800 16px
+      );
+    }
+    .nb-striped-sky {
+      background-color: #38BDF8;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #38BDF8,
+        #38BDF8 8px,
+        #0EA5E9 8px,
+        #0EA5E9 16px
+      );
+    }
+    .nb-striped-pink {
+      background-color: #FF90E8;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #FF90E8,
+        #FF90E8 8px,
+        #F472B6 8px,
+        #F472B6 16px
+      );
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nb-btn, * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="nb-dot-bg text-on-background font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- APP SHELL: Persistent Header (72px) -->
+  <header class="bg-surface nb-header-border sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl min-h-[72px] flex flex-wrap items-center justify-between gap-gutter-base py-gutter-sm">
+      <!-- Brand Logo -->
+      <a href="#dashboard" class="flex items-center gap-gutter-md group">
+        <div class="w-10 h-10 bg-primary border-2 border-outline rounded-button nb-shadow flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-on-primary"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md leading-none" data-design-text-token="headline-md">BelajarKu</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Senin, 21 Des 2026</span>
+        </div>
+      </a>
+
+      <!-- Right Status & Utilities -->
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <!-- Streak Badge -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono nb-shadow">
+          <i data-lucide="flame" aria-hidden="true" class="w-4 h-4"></i>
+          <span class="font-mono text-mono-md" data-design-text-token="mono-md">7 hari</span>
+        </span>
+
+        <!-- Level & XP Bar -->
+        <div class="flex items-center gap-gutter-md bg-surface border-2 border-outline rounded-button px-gutter-md py-gutter-xs nb-shadow">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm leading-none tabular-nums" data-design-text-token="mono-sm">Level 4 · 1240 XP</span>
+            <div class="w-32 h-2.5 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-primary w-3/4 border-r-2 border-outline"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mute Button -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bisukan suara" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="volume-2" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Settings Button -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pengaturan" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP SHELL: 5 Sticker Navigation Tabs -->
+  <nav aria-label="Navigasi utama" class="max-w-[1200px] mx-auto px-gutter-xl pt-gutter-xl pb-gutter-base">
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" class="flex flex-wrap items-center gap-gutter-md">
+      <button role="tab" aria-selected="true" tabindex="0" class="h-11 px-gutter-base bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow-active nb-btn inline-flex items-center gap-gutter-sm font-label">
+        <i data-lucide="layout-dashboard" aria-hidden="true" class="w-4 h-4"></i>
+        <span data-design-text-token="label-lg">Dashboard &amp; To-Do</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="book-open" aria-hidden="true" class="w-4 h-4"></i>
+        <span data-design-text-token="label-lg">Kosakata &amp; SRS</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="gamepad-2" aria-hidden="true" class="w-4 h-4"></i>
+        <span data-design-text-token="label-lg">Game Zone</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="notebook-pen" aria-hidden="true" class="w-4 h-4"></i>
+        <span data-design-text-token="label-lg">Materi &amp; Note</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="bar-chart-3" aria-hidden="true" class="w-4 h-4"></i>
+        <span data-design-text-token="label-lg">Statistik</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT (1200px max, 12-col grid, 24px gap) -->
+  <main class="max-w-[1200px] mx-auto px-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+    <!-- 1. Full-width Sky Backup Banner -->
+    <section aria-label="Pengingat cadangan data" class="bg-secondary text-on-secondary nb-card rounded px-gutter-lg py-gutter-base flex flex-wrap items-center justify-between gap-gutter-base">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 bg-surface border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+          <i data-lucide="hard-drive-download" class="w-5 h-5 text-on-surface"></i>
+        </div>
+        <p class="font-headline text-title-md" data-design-text-token="title-md">
+          Cadangan terakhir 9 hari lalu — simpan data lokal ke file JSON agar tetap aman.
+        </p>
+      </div>
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-11 px-gutter-lg bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center gap-gutter-sm font-label uppercase shrink-0">
+        <i data-lucide="download" aria-hidden="true" class="w-4 h-4"></i>
+        <span data-design-text-token="label-lg">Ekspor Sekarang</span>
+      </button>
+    </section>
+
+    <!-- 12-Column Grid Workspace -->
+    <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- LEFT 8 COLUMNS: Quick Add, Filters, Toolbar, Task List -->
+      <section class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg" aria-label="Daftar Tugas">
+
+        <!-- Quick Add Form -->
+        <form class="bg-surface nb-card rounded p-gutter-lg flex flex-col gap-gutter-sm" onsubmit="return false;">
+          <label for="quick-add-input" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">
+            Tambah Tugas Cepat
+          </label>
+          <div class="flex flex-col sm:flex-row gap-gutter-md">
+            <input id="quick-add-input" type="text" placeholder="Tulis tugas baru, lalu tekan Enter" class="h-12 flex-1 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="h-12 px-gutter-xl bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center gap-gutter-sm font-label uppercase shrink-0">
+              <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              <span data-design-text-token="label-lg">Tambah</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Filter Tabs & Toolbar -->
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Filter Tabs + View Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div role="tablist" aria-label="Filter status tugas" class="flex flex-wrap gap-gutter-sm">
+              <button role="tab" aria-selected="true" class="h-10 px-gutter-base bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn font-label">
+                <span data-design-text-token="label-lg">Semua (6)</span>
+              </button>
+              <button role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-btn font-label hover:bg-surface-variant">
+                <span data-design-text-token="label-lg">Hari Ini</span>
+              </button>
+              <button role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-btn font-label hover:bg-surface-variant">
+                <span data-design-text-token="label-lg">Mendatang</span>
+              </button>
+              <button role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-btn font-label hover:bg-surface-variant">
+                <span data-design-text-token="label-lg">Selesai</span>
+              </button>
+            </div>
+
+            <!-- Toggle List / Kanban -->
+            <div class="inline-flex border-2 border-outline rounded-button overflow-hidden nb-shadow" role="group" aria-label="Mode tampilan">
+              <button type="button" aria-pressed="true" class="h-10 px-gutter-md bg-primary text-on-primary inline-flex items-center gap-gutter-xs font-label border-r-2 border-outline">
+                <i data-lucide="list" aria-hidden="true" class="w-4 h-4"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">List</span>
+              </button>
+              <button type="button" aria-pressed="false" class="h-10 px-gutter-md bg-surface text-on-surface inline-flex items-center gap-gutter-xs font-label hover:bg-surface-variant">
+                <i data-lucide="kanban" aria-hidden="true" class="w-4 h-4"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Kanban</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md">
+            <div class="sm:col-span-5 relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-on-surface pointer-events-none">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </span>
+              <input type="search" aria-label="Cari tugas" placeholder="Cari tugas..." class="h-11 w-full pl-10 pr-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+
+            <div class="sm:col-span-7 flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="h-11 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button inline-flex items-center gap-gutter-xs font-label hover:bg-surface-variant">
+                <i data-lucide="tag" aria-hidden="true" class="w-4 h-4"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Tag</span>
+                <i data-lucide="chevron-down" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <button type="button" class="h-11 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button inline-flex items-center gap-gutter-xs font-label hover:bg-surface-variant">
+                <i data-lucide="flag" aria-hidden="true" class="w-4 h-4"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Prioritas</span>
+                <i data-lucide="chevron-down" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <button type="button" class="h-11 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button inline-flex items-center gap-gutter-xs font-label hover:bg-surface-variant ml-auto">
+                <i data-lucide="arrow-up-down" aria-hidden="true" class="w-4 h-4"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Urutkan: Deadline</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical List of Task Cards -->
+        <div class="flex flex-col gap-gutter-base">
+
+          <!-- Task 1: Overdue (Coral badge TERLAMBAT) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex items-center gap-gutter-base">
+            <input type="checkbox" aria-label="Tandai selesai: Kumpulkan laporan praktikum" class="mt-1 w-5 h-5 border-2 border-outline rounded-sm text-on-surface focus:ring-primary cursor-pointer">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-title-md" data-design-text-token="title-md">
+                  Kumpulkan laporan praktikum
+                </h3>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-danger text-on-danger border-2 border-outline rounded-sm font-label uppercase">
+                  <i data-lucide="alert-triangle" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">TERLAMBAT</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-danger text-on-danger border-2 border-outline rounded-sm font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Mendesak</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                  <i data-lucide="calendar" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  20 Des 23:59
+                </span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Kuliah</span>
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Pin tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="pin" class="w-4 h-4"></i>
+              </button>
+              <button type="button" aria-label="Menu tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="more-vertical" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Task 2: Pinned (Yellow border strip) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded overflow-hidden flex items-stretch">
+            <!-- Yellow pinned strip -->
+            <div class="w-2.5 bg-primary border-r-2 border-outline shrink-0" aria-hidden="true"></div>
+            <div class="flex-1 p-gutter-lg flex items-center gap-gutter-base">
+              <input type="checkbox" aria-label="Tandai selesai: Review 10 kata Business" class="mt-1 w-5 h-5 border-2 border-outline rounded-sm text-on-surface focus:ring-primary cursor-pointer">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-md" data-design-text-token="title-md">
+                    Review 10 kata Business
+                  </h3>
+                  <a href="#kosakata" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-label hover:opacity-90">
+                    <i data-lucide="external-link" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Buka modul</span>
+                  </a>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning text-on-warning border-2 border-outline rounded-sm font-label">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Tinggi</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    <i data-lucide="clock" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                    Hari ini 19:00
+                  </span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-label">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">English</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Lepas pin tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-primary text-on-primary inline-flex items-center justify-center">
+                  <i data-lucide="pin" class="w-4 h-4"></i>
+                </button>
+                <button type="button" aria-label="Menu tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                  <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 3: Sedang + Subtask progress 2/4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex items-center gap-gutter-base">
+            <input type="checkbox" aria-label="Tandai selesai: Baca bab Passive Voice" class="mt-1 w-5 h-5 border-2 border-outline rounded-sm text-on-surface focus:ring-primary cursor-pointer">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">
+                Baca bab Passive Voice
+              </h3>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Sedang</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm font-mono tabular-nums">
+                  <i data-lucide="check-square" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2/4</span>
+                </span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-notes text-on-notes border-2 border-outline rounded-sm font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Grammar</span>
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Pin tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="pin" class="w-4 h-4"></i>
+              </button>
+              <button type="button" aria-label="Menu tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="more-vertical" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Task 4: Rendah -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex items-center gap-gutter-base">
+            <input type="checkbox" aria-label="Tandai selesai: Rapikan catatan kuliah" class="mt-1 w-5 h-5 border-2 border-outline rounded-sm text-on-surface focus:ring-primary cursor-pointer">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">
+                Rapikan catatan kuliah
+              </h3>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Rendah</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                  <i data-lucide="calendar" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  23 Des
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Pin tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="pin" class="w-4 h-4"></i>
+              </button>
+              <button type="button" aria-label="Menu tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="more-vertical" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Task 5: Sedang -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex items-center gap-gutter-base">
+            <input type="checkbox" aria-label="Tandai selesai: Latihan listening 15 menit" class="mt-1 w-5 h-5 border-2 border-outline rounded-sm text-on-surface focus:ring-primary cursor-pointer">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">
+                Latihan listening 15 menit
+              </h3>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Sedang</span>
+                </span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-label">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">English</span>
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Pin tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="pin" class="w-4 h-4"></i>
+              </button>
+              <button type="button" aria-label="Menu tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="more-vertical" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Task 6: Completed (Lime checked card with strikethrough) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-success text-on-success nb-card rounded p-gutter-lg flex items-center gap-gutter-base">
+            <input type="checkbox" checked aria-label="Selesai: Bayar iuran kelas" class="mt-1 w-5 h-5 border-2 border-outline rounded-sm text-on-surface bg-surface focus:ring-primary cursor-pointer">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md line-through" data-design-text-token="title-md">
+                Bayar iuran kelas
+              </h3>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-sm font-label">
+                  <i data-lucide="check" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Selesai</span>
+                </span>
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                  +10 XP
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Menu tugas" class="w-9 h-9 border-2 border-outline rounded-button bg-surface hover:bg-surface-variant inline-flex items-center justify-center">
+                <i data-lucide="more-vertical" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- RIGHT 4 COLUMNS: Kata Hari Ini, Misi Harian, Mini Fokus -->
+      <aside class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-xl" aria-label="Panel Samping">
+
+        <!-- Widget 1: Kata Hari Ini -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-label uppercase">
+              <i data-lucide="sparkles" aria-hidden="true" class="w-3.5 h-3.5"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Kata Hari Ini</span>
+            </span>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm font-label">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">adj.</span>
+            </span>
+          </header>
+
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg leading-tight" data-design-text-token="headline-lg">
+                resilient
+              </h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+                /rɪˈzɪliənt/
+              </span>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Putar pengucapan resilient" class="w-11 h-11 bg-secondary text-on-secondary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center shrink-0">
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="pt-gutter-sm border-t-2 border-outline flex flex-col gap-gutter-xs">
+            <p class="font-headline text-title-md" data-design-text-token="title-md">tangguh</p>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              &#34;She remained resilient despite facing tough deadlines.&#34;
+            </p>
+          </div>
+        </article>
+
+        <!-- Widget 2: Misi Harian -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col gap-gutter-base">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Misi Harian</h2>
+            <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm" data-design-text-token="mono-sm">
+              +50 XP
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Misi 1: 1/3 tugas -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md" data-design-text-token="body-md">Selesaikan tugas</span>
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1/3</span>
+              </div>
+              <div class="w-full h-4 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+                <div class="h-full nb-striped-yellow border-r-2 border-outline w-1/3"></div>
+              </div>
+            </div>
+
+            <!-- Misi 2: 8/20 kartu -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md" data-design-text-token="body-md">Review kartu SRS</span>
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">8/20</span>
+              </div>
+              <div class="w-full h-4 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+                <div class="h-full nb-striped-sky border-r-2 border-outline w-2/5"></div>
+              </div>
+            </div>
+
+            <!-- Misi 3: 0/1 game -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md" data-design-text-token="body-md">Main 1 sesi game</span>
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0/1</span>
+              </div>
+              <div class="w-full h-4 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+                <div class="h-full nb-striped-pink w-0"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Widget 3: Mini Fokus (Pomodoro) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <i data-lucide="timer" aria-hidden="true" class="w-5 h-5"></i>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Fokus</h2>
+            </div>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-surface-variant border-2 border-outline rounded-sm" data-design-text-token="label-sm">
+              Pomodoro
+            </span>
+          </header>
+
+          <div class="bg-surface-variant border-2 border-outline rounded-button py-gutter-base flex items-center justify-center">
+            <span class="font-mono text-mono-lg tabular-nums tracking-tight" data-design-text-token="mono-lg">25:00</span>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-11 w-full bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center gap-gutter-sm font-label uppercase">
+            <i data-lucide="play" aria-hidden="true" class="w-4 h-4"></i>
+            <span data-design-text-token="label-lg">Mulai</span>
+          </button>
+        </article>
+
+      </aside>
+    </div>
+  </main>
+
+
+
+</body></html>

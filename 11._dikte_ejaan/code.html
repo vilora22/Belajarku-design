@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarKu — Dikte &amp; Ejaan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFE600',
+        'on-primary': '#000000',
+        'secondary': '#38BDF8',
+        'on-secondary': '#000000',
+        'tertiary': '#FF90E8',
+        'on-tertiary': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'background': '#FFFDF5',
+        'on-background': '#000000',
+        'surface-variant': '#F4F1EA',
+        'on-surface-variant': '#3F3F46',
+        'outline': '#000000',
+        'outline-muted': '#A1A1AA',
+        'success': '#A3E635',
+        'on-success': '#000000',
+        'danger': '#FF6B6B',
+        'on-danger': '#000000',
+        'warning': '#FB923C',
+        'on-warning': '#000000',
+        'notes': '#C084FC',
+        'on-notes': '#000000',
+        'snackbar': '#000000',
+        'on-snackbar': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'button': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    .nb-dot-bg {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#00000024 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .nb-card {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow {
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow-active {
+      box-shadow: 6px 6px 0 #000000;
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .nb-header-border {
+      border-bottom: 3px solid #000000;
+    }
+    .nb-striped-yellow {
+      background-color: #FFE600;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #FFE600,
+        #FFE600 8px,
+        #F5D800 8px,
+        #F5D800 16px
+      );
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nb-btn, * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="nb-dot-bg text-on-background font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- APP SHELL: Persistent Header (72px) -->
+  <header class="bg-surface nb-header-border sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl min-h-[72px] flex flex-wrap items-center justify-between gap-gutter-base py-gutter-sm">
+      <a href="#dashboard" class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 bg-primary border-2 border-outline rounded-button nb-shadow flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-on-primary"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md leading-none" data-design-text-token="headline-md">BelajarKu</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Senin, 21 Des 2026</span>
+        </div>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono nb-shadow">
+          <i data-lucide="flame" aria-hidden="true" class="w-4 h-4"></i>
+          <span class="font-mono text-mono-md" data-design-text-token="mono-md">7 hari</span>
+        </span>
+
+        <div class="flex items-center gap-gutter-md bg-surface border-2 border-outline rounded-button px-gutter-md py-gutter-xs nb-shadow">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm leading-none tabular-nums" data-design-text-token="mono-sm">Level 4 · 1240 XP</span>
+            <div class="w-32 h-2.5 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-primary w-3/4 border-r-2 border-outline"></div>
+            </div>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bisukan suara" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="volume-2" class="w-5 h-5"></i>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pengaturan" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FOCUS MODE BAR -->
+  <section aria-label="Bilah fokus Dikte dan Ejaan" class="max-w-[1200px] mx-auto px-gutter-xl pt-gutter-xl pb-gutter-base">
+    <div class="bg-surface text-on-surface nb-card rounded px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-base">
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-surface-variant">
+        <i data-lucide="arrow-left" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Keluar</span>
+      </button>
+
+      <div class="flex items-center gap-gutter-md flex-1 max-w-[420px]">
+        <span class="font-mono text-mono-md tabular-nums shrink-0" data-design-text-token="mono-md">4/10</span>
+        <div class="w-full h-4 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+          <div class="h-full nb-striped-yellow w-[40%] border-r-2 border-outline"></div>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-tertiary text-on-tertiary border-2 border-outline rounded-sm font-mono text-mono-md nb-shadow" data-design-text-token="mono-md">
+        <i data-lucide="headphones" aria-hidden="true" class="w-4 h-4"></i>
+        Dikte &amp; Ejaan
+      </span>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT: Single Centered Column 720px -->
+  <main class="max-w-[720px] mx-auto px-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+    <!-- 1. Playing State Card -->
+    <section aria-label="Area pemutar dikte dan input ejaan" class="flex flex-col gap-gutter-sm">
+      <span class="self-start px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+        State Memutar Audio
+      </span>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border-[3px] border-outline rounded nb-shadow-active p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Huge Sky Play Button + Equalizer Bars -->
+        <div class="bg-surface-variant border-2 border-outline rounded p-gutter-lg flex flex-col items-center gap-gutter-md">
+          <button type="button" class="w-full sm:w-auto min-w-[260px] h-16 px-gutter-xl bg-secondary text-on-secondary border-[3px] border-outline rounded-button nb-shadow-active nb-btn inline-flex items-center justify-center gap-gutter-md uppercase">
+            <i data-lucide="volume-2" aria-hidden="true" class="w-7 h-7"></i>
+            <span class="font-headline text-headline-md" data-design-text-token="headline-md">Putar Audio</span>
+          </button>
+
+          <!-- Neo-Brutalist Equalizer Bars -->
+          <div class="flex items-end justify-center gap-gutter-xs h-8" aria-hidden="true">
+            <span class="w-2.5 h-3 bg-secondary border-2 border-outline rounded-sm"></span>
+            <span class="w-2.5 h-6 bg-secondary border-2 border-outline rounded-sm"></span>
+            <span class="w-2.5 h-8 bg-primary border-2 border-outline rounded-sm"></span>
+            <span class="w-2.5 h-5 bg-secondary border-2 border-outline rounded-sm"></span>
+            <span class="w-2.5 h-7 bg-primary border-2 border-outline rounded-sm"></span>
+            <span class="w-2.5 h-4 bg-secondary border-2 border-outline rounded-sm"></span>
+            <span class="w-2.5 h-6 bg-secondary border-2 border-outline rounded-sm"></span>
+            <span class="w-2.5 h-3 bg-secondary border-2 border-outline rounded-sm"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+            <button type="button" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-surface-variant">
+              <i data-lucide="rotate-ccw" aria-hidden="true" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ulangi</span>
+            </button>
+
+            <button type="button" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-surface-variant">
+              <i data-lucide="gauge" aria-hidden="true" class="w-4 h-4"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Putar Lambat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Large Monospace Spelling Input -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="dictation-input" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">
+            Ejaan Kata (Bahasa Inggris)
+          </label>
+          <input id="dictation-input" type="text" placeholder="Ketik yang kamu dengar" class="h-14 w-full bg-surface text-on-surface border-[3px] border-outline rounded-button px-gutter-base font-mono text-mono-lg tracking-wider placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-outline">
+        </div>
+
+        <!-- Action Row -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <button type="button" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-surface-variant">
+            <i data-lucide="lightbulb" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Bantuan huruf pertama</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-11 px-gutter-xl bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-primary/90">
+            <i data-lucide="check" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Periksa</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. Correct State (with Meaning & IPA) -->
+    <section aria-label="Pratinjau state jawaban benar" class="flex flex-col gap-gutter-sm">
+      <span class="self-start px-gutter-sm py-gutter-xs bg-success text-on-success border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+        State Benar
+      </span>
+
+      <article class="bg-surface text-on-surface nb-card rounded overflow-hidden">
+        <div class="bg-success text-on-success border-b-[3px] border-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="check-circle-2" aria-hidden="true" class="w-5 h-5"></i>
+            <span class="font-headline text-title-md" data-design-text-token="title-md">Ejaan Tepat! +25 XP</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+            thorough
+          </span>
+        </div>
+
+        <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline gap-gutter-md">
+              <span class="font-headline text-headline-md" data-design-text-token="headline-md">thorough</span>
+              <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">/ˈθɜːrə/</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Arti: teliti, menyeluruh
+            </span>
+          </div>
+
+          <button type="button" class="h-11 px-gutter-lg bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Kata Berikutnya</span>
+            <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Wrong State (Letter Differences Highlighted Coral) -->
+    <section aria-label="Pratinjau state jawaban salah dengan sorotan huruf" class="flex flex-col gap-gutter-sm">
+      <span class="self-start px-gutter-sm py-gutter-xs bg-danger text-on-danger border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+        State Salah (Perbedaan Huruf)
+      </span>
+
+      <article class="bg-surface text-on-surface nb-card rounded overflow-hidden">
+        <div class="bg-danger text-on-danger border-b-[3px] border-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="x-circle" aria-hidden="true" class="w-5 h-5"></i>
+            <span class="font-headline text-title-md" data-design-text-token="title-md">Belum Tepat — Periksa Ejaan</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+            1 huruf tertukar
+          </span>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Jawabanmu</span>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="w-9 h-10 bg-success text-on-success border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">t</span>
+              <span class="w-9 h-10 bg-success text-on-success border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">h</span>
+              <span class="w-9 h-10 bg-success text-on-success border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">o</span>
+              <span class="w-9 h-10 bg-success text-on-success border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">r</span>
+              <span class="w-9 h-10 bg-success text-on-success border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">o</span>
+              <span class="w-9 h-10 bg-danger text-on-danger border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">_</span>
+              <span class="w-9 h-10 bg-success text-on-success border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">g</span>
+              <span class="w-9 h-10 bg-success text-on-success border-2 border-outline rounded-sm flex items-center justify-center font-mono text-mono-md" data-design-text-token="mono-md">h</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t-2 border-outline">
+            <div class="flex items-baseline gap-gutter-md">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Ejaan Benar:</span>
+              <span class="font-mono text-mono-md" data-design-text-token="mono-md">thorough</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">/ˈθɜːrə/</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">teliti, menyeluruh</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Fallback Banner ("Suara tidak tersedia di browser ini") -->
+    <section aria-label="Pratinjau pesan fallback audio" class="flex flex-col gap-gutter-sm">
+      <span class="self-start px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface-variant border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+        State Fallback Audio
+      </span>
+
+      <div role="alert" class="bg-warning text-on-warning nb-card rounded px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <i data-lucide="volume-x" aria-hidden="true" class="w-5 h-5 shrink-0"></i>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">Suara tidak tersedia di browser ini</span>
+        </div>
+        <span class="font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">Gunakan teks petunjuk</span>
+      </div>
+    </section>
+
+  </main>
+
+
+
+</body></html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarKu — Referensi Materi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFE600',
+        'on-primary': '#000000',
+        'secondary': '#38BDF8',
+        'on-secondary': '#000000',
+        'tertiary': '#FF90E8',
+        'on-tertiary': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'background': '#FFFDF5',
+        'on-background': '#000000',
+        'surface-variant': '#F4F1EA',
+        'on-surface-variant': '#3F3F46',
+        'outline': '#000000',
+        'outline-muted': '#A1A1AA',
+        'success': '#A3E635',
+        'on-success': '#000000',
+        'danger': '#FF6B6B',
+        'on-danger': '#000000',
+        'warning': '#FB923C',
+        'on-warning': '#000000',
+        'notes': '#C084FC',
+        'on-notes': '#000000',
+        'snackbar': '#000000',
+        'on-snackbar': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'button': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    .nb-dot-bg {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#00000024 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .nb-card {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow {
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow-active {
+      box-shadow: 6px 6px 0 #000000;
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .nb-header-border {
+      border-bottom: 3px solid #000000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nb-btn, * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="nb-dot-bg text-on-background font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- APP SHELL: Persistent Header (72px) -->
+  <header class="bg-surface nb-header-border sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl min-h-[72px] flex flex-wrap items-center justify-between gap-gutter-base py-gutter-sm">
+      <a href="#dashboard" class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 bg-primary border-2 border-outline rounded-button nb-shadow flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-on-primary"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md leading-none" data-design-text-token="headline-md">BelajarKu</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Senin, 21 Des 2026</span>
+        </div>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono nb-shadow">
+          <i data-lucide="flame" aria-hidden="true" class="w-4 h-4"></i>
+          <span class="font-mono text-mono-md" data-design-text-token="mono-md">7 hari</span>
+        </span>
+
+        <div class="flex items-center gap-gutter-md bg-surface border-2 border-outline rounded-button px-gutter-md py-gutter-xs nb-shadow">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm leading-none tabular-nums" data-design-text-token="mono-sm">Level 4 · 1240 XP</span>
+            <div class="w-32 h-2.5 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-primary w-3/4 border-r-2 border-outline"></div>
+            </div>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bisukan suara" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="volume-2" class="w-5 h-5"></i>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pengaturan" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP SHELL: 5 Sticker Navigation Tabs (Materi & Note Active) -->
+  <nav aria-label="Navigasi utama" class="max-w-[1200px] mx-auto px-gutter-xl pt-gutter-xl pb-gutter-base">
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" class="flex flex-wrap items-center gap-gutter-md">
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="layout-dashboard" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard &amp; To-Do</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="book-open" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Kosakata &amp; SRS</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="gamepad-2" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Game Zone</span>
+      </button>
+
+      <button role="tab" aria-selected="true" tabindex="0" class="h-11 px-gutter-base bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow-active nb-btn inline-flex items-center gap-gutter-sm font-label">
+        <i data-lucide="notebook-pen" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Materi &amp; Note</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="bar-chart-3" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Statistik</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-[1200px] mx-auto px-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+    <!-- Sub-tabs: Catatan / Referensi / Latihan Bicara + Toolbar -->
+    <section aria-label="Sub-tab dan filter referensi materi" class="flex flex-col gap-gutter-base">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-base">
+        <div class="inline-flex bg-surface border-2 border-outline rounded-button p-1 nb-shadow gap-1" role="tablist">
+          <button type="button" role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface rounded-sm font-label text-label-lg uppercase hover:bg-surface-variant" data-design-text-token="label-lg">
+            Catatan
+          </button>
+          <button type="button" role="tab" aria-selected="true" class="h-10 px-gutter-base bg-notes text-on-notes border-2 border-outline rounded-sm font-label text-label-lg uppercase" data-design-text-token="label-lg">
+            Referensi
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface rounded-sm font-label text-label-lg uppercase hover:bg-surface-variant" data-design-text-token="label-lg">
+            Latihan Bicara
+          </button>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-11 px-gutter-lg bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-primary/90">
+          <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Tautan</span>
+        </button>
+      </div>
+
+      <!-- Filter Toolbar -->
+      <div class="bg-surface text-on-surface nb-card rounded px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <label for="filter-cat" class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Kategori</label>
+            <select id="filter-cat" class="h-10 bg-surface border-2 border-outline rounded-button px-gutter-md font-body text-body-md">
+              <option>Semua Kategori</option>
+              <option>Grammar</option>
+              <option>Pronunciation</option>
+              <option>Listening</option>
+              <option>Speaking</option>
+              <option>Idiom &amp; Phrasal Verb</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="filter-status" class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Status Baca</label>
+            <select id="filter-status" class="h-10 bg-surface border-2 border-outline rounded-button px-gutter-md font-body text-body-md">
+              <option>Semua Status</option>
+              <option>Belum</option>
+              <option>Sedang Dipelajari</option>
+              <option>Selesai</option>
+            </select>
+          </div>
+        </div>
+
+        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+          6 tautan tersimpan
+        </span>
+      </div>
+    </section>
+
+    <!-- 3-Column Card Grid (6 Sample Cards) -->
+    <section aria-label="Daftar referensi materi belajar" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch">
+
+      <!-- Card 1: Podcast -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="w-10 h-10 bg-secondary text-on-secondary border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+              <i data-lucide="headphones" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs bg-notes text-on-notes border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">
+              Grammar
+            </span>
+          </div>
+
+          <h2 class="font-headline text-title-md text-balance" data-design-text-token="title-md">
+            BBC Learning English: 6 Minute Grammar
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">bbc.co.uk · Podcast</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t-2 border-outline">
+          <select aria-label="Status baca BBC Learning English" class="h-10 bg-primary text-on-primary border-2 border-outline rounded-button px-gutter-sm font-label text-label-sm">
+            <option>Belum</option>
+            <option selected>Sedang Dipelajari</option>
+            <option>Selesai</option>
+          </select>
+
+          <a href="#buka-1" class="h-10 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase hover:bg-surface-variant" data-design-text-token="label-sm">
+            <span>Buka</span>
+            <i data-lucide="external-link" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2: Grammar Guide -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="w-10 h-10 bg-notes text-on-notes border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs bg-notes text-on-notes border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">
+              Grammar
+            </span>
+          </div>
+
+          <h2 class="font-headline text-title-md text-balance" data-design-text-token="title-md">
+            Passive Voice in Academic Writing
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">owl.purdue.edu · Grammar Guide</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t-2 border-outline">
+          <select aria-label="Status baca Passive Voice" class="h-10 bg-success text-on-success border-2 border-outline rounded-button px-gutter-sm font-label text-label-sm">
+            <option>Belum</option>
+            <option>Sedang Dipelajari</option>
+            <option selected>Selesai</option>
+          </select>
+
+          <a href="#buka-2" class="h-10 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase hover:bg-surface-variant" data-design-text-token="label-sm">
+            <span>Buka</span>
+            <i data-lucide="external-link" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3: Artikel -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="w-10 h-10 bg-surface-variant text-on-surface border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">
+              Pronunciation
+            </span>
+          </div>
+
+          <h2 class="font-headline text-title-md text-balance" data-design-text-token="title-md">
+            Cambridge English Pronunciation Guide
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">dictionary.cambridge.org · Artikel</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t-2 border-outline">
+          <select aria-label="Status baca Cambridge Pronunciation" class="h-10 bg-surface text-on-surface border-2 border-outline rounded-button px-gutter-sm font-label text-label-sm">
+            <option selected>Belum</option>
+            <option>Sedang Dipelajari</option>
+            <option>Selesai</option>
+          </select>
+
+          <a href="#buka-3" class="h-10 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase hover:bg-surface-variant" data-design-text-token="label-sm">
+            <span>Buka</span>
+            <i data-lucide="external-link" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 4: Video -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="w-10 h-10 bg-tertiary text-on-tertiary border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+              <i data-lucide="video" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs bg-tertiary text-on-tertiary border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">
+              Speaking
+            </span>
+          </div>
+
+          <h2 class="font-headline text-title-md text-balance" data-design-text-token="title-md">
+            How to Sound Natural in Business Meetings
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ted.com · Video</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t-2 border-outline">
+          <select aria-label="Status baca Business Meetings" class="h-10 bg-primary text-on-primary border-2 border-outline rounded-button px-gutter-sm font-label text-label-sm">
+            <option>Belum</option>
+            <option selected>Sedang Dipelajari</option>
+            <option>Selesai</option>
+          </select>
+
+          <a href="#buka-4" class="h-10 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase hover:bg-surface-variant" data-design-text-token="label-sm">
+            <span>Buka</span>
+            <i data-lucide="external-link" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 5: Artikel -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="w-10 h-10 bg-surface-variant text-on-surface border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs bg-notes text-on-notes border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">
+              Idiom &amp; Phrasal Verb
+            </span>
+          </div>
+
+          <h2 class="font-headline text-title-md text-balance" data-design-text-token="title-md">
+            Common Phrasal Verbs at Work
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">englishclub.com · Artikel</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t-2 border-outline">
+          <select aria-label="Status baca Phrasal Verbs" class="h-10 bg-surface text-on-surface border-2 border-outline rounded-button px-gutter-sm font-label text-label-sm">
+            <option selected>Belum</option>
+            <option>Sedang Dipelajari</option>
+            <option>Selesai</option>
+          </select>
+
+          <a href="#buka-5" class="h-10 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase hover:bg-surface-variant" data-design-text-token="label-sm">
+            <span>Buka</span>
+            <i data-lucide="external-link" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 6: Podcast -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface nb-card rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="w-10 h-10 bg-secondary text-on-secondary border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+              <i data-lucide="headphones" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">
+              Listening
+            </span>
+          </div>
+
+          <h2 class="font-headline text-title-md text-balance" data-design-text-token="title-md">
+            VOA Learning English: Everyday Conversations
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">voanews.com · Podcast</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t-2 border-outline">
+          <select aria-label="Status baca VOA Learning English" class="h-10 bg-success text-on-success border-2 border-outline rounded-button px-gutter-sm font-label text-label-sm">
+            <option>Belum</option>
+            <option>Sedang Dipelajari</option>
+            <option selected>Selesai</option>
+          </select>
+
+          <a href="#buka-6" class="h-10 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase hover:bg-surface-variant" data-design-text-token="label-sm">
+            <span>Buka</span>
+            <i data-lucide="external-link" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- State Previews: "Tambah Tautan" Modal (Invalid URL Error) + Empty State -->
+    <section aria-label="Pratinjau modal Tambah Tautan dan state kosong" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Modal Preview: Tambah Tautan with Invalid URL Error (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+        <span class="self-start px-gutter-sm py-gutter-xs bg-danger text-on-danger border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+          Modal Tambah Tautan (Error URL)
+        </span>
+
+        <div class="bg-surface text-on-surface border-[3px] border-outline rounded nb-shadow-active overflow-hidden">
+          <div class="bg-notes text-on-notes border-b-[3px] border-outline px-gutter-lg py-gutter-md flex items-center justify-between">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Tambah Tautan</h2>
+            <button type="button" aria-label="Tutup modal" class="w-9 h-9 bg-surface text-on-surface border-2 border-outline rounded-button inline-flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="url-input" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">URL Tautan *</label>
+              <input id="url-input" type="text" value="bbc.co.uk/grammar" class="h-12 w-full bg-surface text-on-surface border-2 border-danger rounded-button px-gutter-base font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+              <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-0.5 bg-danger text-on-danger border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">
+                <i data-lucide="alert-circle" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                URL tidak valid (gunakan https:// atau http://)
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="title-input" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Judul Materi</label>
+              <input id="title-input" type="text" value="6 Minute Grammar" class="h-12 w-full bg-surface text-on-surface border-2 border-outline rounded-button px-gutter-base font-body text-body-md">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="type-select" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Tipe</label>
+                <select id="type-select" class="h-12 bg-surface border-2 border-outline rounded-button px-gutter-md font-body text-body-md">
+                  <option>Artikel</option>
+                  <option>Grammar Guide</option>
+                  <option selected>Podcast</option>
+                  <option>Video</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="cat-select" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Kategori</label>
+                <select id="cat-select" class="h-12 bg-surface border-2 border-outline rounded-button px-gutter-md font-body text-body-md">
+                  <option selected>Grammar</option>
+                  <option>Pronunciation</option>
+                  <option>Listening</option>
+                  <option>Speaking</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-gutter-md pt-gutter-sm border-t-2 border-outline">
+              <button type="button" class="h-11 px-gutter-lg bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn uppercase font-label text-label-lg" data-design-text-token="label-lg">
+                Batal
+              </button>
+              <button type="button" class="h-11 px-gutter-lg bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn uppercase font-label text-label-lg" data-design-text-token="label-lg">
+                Simpan Tautan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State Preview (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+        <span class="self-start px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface-variant border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+          State Kosong
+        </span>
+
+        <div class="bg-surface text-on-surface nb-card rounded p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+          <div class="w-14 h-14 bg-notes text-on-notes border-2 border-outline rounded-button nb-shadow flex items-center justify-center">
+            <i data-lucide="link-2" aria-hidden="true" class="w-7 h-7"></i>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Belum ada referensi materi</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Simpan artikel, panduan grammar, podcast, atau video belajar favoritmu di sini.
+            </p>
+          </div>
+          <button type="button" class="h-11 px-gutter-lg bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase">
+            <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Tautan</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+</body></html>

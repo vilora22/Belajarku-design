@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarKu — Match Pairs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFE600',
+        'on-primary': '#000000',
+        'secondary': '#38BDF8',
+        'on-secondary': '#000000',
+        'tertiary': '#FF90E8',
+        'on-tertiary': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'background': '#FFFDF5',
+        'on-background': '#000000',
+        'surface-variant': '#F4F1EA',
+        'on-surface-variant': '#3F3F46',
+        'outline': '#000000',
+        'outline-muted': '#A1A1AA',
+        'success': '#A3E635',
+        'on-success': '#000000',
+        'danger': '#FF6B6B',
+        'on-danger': '#000000',
+        'warning': '#FB923C',
+        'on-warning': '#000000',
+        'notes': '#C084FC',
+        'on-notes': '#000000',
+        'snackbar': '#000000',
+        'on-snackbar': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'button': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    .nb-dot-bg {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#00000024 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .nb-card {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow {
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow-active {
+      box-shadow: 6px 6px 0 #000000;
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .nb-header-border {
+      border-bottom: 3px solid #000000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nb-btn, * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="nb-dot-bg text-on-background font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- APP SHELL: Persistent Header (72px) -->
+  <header class="bg-surface nb-header-border sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl min-h-[72px] flex flex-wrap items-center justify-between gap-gutter-base py-gutter-sm">
+      <a href="#dashboard" class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 bg-primary border-2 border-outline rounded-button nb-shadow flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-on-primary"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md leading-none" data-design-text-token="headline-md">BelajarKu</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Senin, 21 Des 2026</span>
+        </div>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono nb-shadow">
+          <i data-lucide="flame" aria-hidden="true" class="w-4 h-4"></i>
+          <span class="font-mono text-mono-md" data-design-text-token="mono-md">7 hari</span>
+        </span>
+
+        <div class="flex items-center gap-gutter-md bg-surface border-2 border-outline rounded-button px-gutter-md py-gutter-xs nb-shadow">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm leading-none tabular-nums" data-design-text-token="mono-sm">Level 4 · 1240 XP</span>
+            <div class="w-32 h-2.5 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-primary w-3/4 border-r-2 border-outline"></div>
+            </div>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bisukan suara" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="volume-2" class="w-5 h-5"></i>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pengaturan" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FOCUS MODE BAR (Timer & Record) -->
+  <section aria-label="Bilah fokus Match Pairs" class="max-w-[1200px] mx-auto px-gutter-xl pt-gutter-xl pb-gutter-base">
+    <div class="bg-surface text-on-surface nb-card rounded px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-base">
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-surface-variant">
+        <i data-lucide="arrow-left" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Keluar</span>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono text-mono-md tabular-nums nb-shadow" data-design-text-token="mono-md">
+          <i data-lucide="timer" aria-hidden="true" class="w-4 h-4"></i>
+          00:34
+        </span>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+          <i data-lucide="trophy" aria-hidden="true" class="w-4 h-4"></i>
+          Rekor 00:41
+        </span>
+      </div>
+
+      <span class="px-gutter-md py-gutter-xs bg-tertiary text-on-tertiary border-2 border-outline rounded-sm font-mono text-mono-md tabular-nums nb-shadow" data-design-text-token="mono-md">
+        1/6 Cocok
+      </span>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-[1200px] mx-auto px-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+    <!-- 1. Centered 4 x 3 Match Pairs Grid -->
+    <section aria-label="Papan kartu Match Pairs 4 kali 3" class="max-w-[960px] mx-auto w-full flex flex-col gap-gutter-base">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-md" data-design-text-token="headline-md">Pasangkan Kata &amp; Arti</h1>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">EN</span>
+          <span class="px-gutter-sm py-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">ID</span>
+          <span class="px-gutter-sm py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">Dipilih</span>
+          <span class="px-gutter-sm py-gutter-xs bg-success text-on-success border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">Cocok</span>
+          <span class="px-gutter-sm py-gutter-xs bg-danger text-on-danger border-2 border-outline rounded-sm font-label text-label-sm" data-design-text-token="label-sm">Salah</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-base items-stretch">
+        <!-- 1: mengalokasikan (ID, white) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-surface text-on-surface nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-surface-variant">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">ID</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">mengalokasikan</span>
+        </button>
+
+        <!-- 2: resilient (EN, matched -> lime, faded) -->
+        <button type="button" disabled class="min-h-[112px] p-gutter-md bg-success text-on-success nb-card rounded opacity-60 flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">
+            <i data-lucide="check" aria-hidden="true" class="w-3.5 h-3.5"></i>
+            Cocok
+          </span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">resilient</span>
+        </button>
+
+        <!-- 3: teliti (ID, white) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-surface text-on-surface nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-surface-variant">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">ID</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">teliti</span>
+        </button>
+
+        <!-- 4: deadline (EN, wrong -> coral) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-danger text-on-danger nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">
+            <i data-lucide="x" aria-hidden="true" class="w-3.5 h-3.5"></i>
+            Salah
+          </span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">deadline</span>
+        </button>
+
+        <!-- 5: thorough (EN, selected -> yellow, 6px shadow) -->
+        <button type="button" aria-pressed="true" class="min-h-[112px] p-gutter-md bg-primary text-on-primary border-[3px] border-outline rounded nb-shadow-active nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Dipilih</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">thorough</span>
+        </button>
+
+        <!-- 6: jarang (ID, wrong -> coral) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-danger text-on-danger nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">
+            <i data-lucide="x" aria-hidden="true" class="w-3.5 h-3.5"></i>
+            Salah
+          </span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">jarang</span>
+        </button>
+
+        <!-- 7: allocate (EN, sky) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-secondary text-on-secondary nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">EN</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">allocate</span>
+        </button>
+
+        <!-- 8: tangguh (ID, matched -> lime, faded) -->
+        <button type="button" disabled class="min-h-[112px] p-gutter-md bg-success text-on-success nb-card rounded opacity-60 flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">
+            <i data-lucide="check" aria-hidden="true" class="w-3.5 h-3.5"></i>
+            Cocok
+          </span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">tangguh</span>
+        </button>
+
+        <!-- 9: look into (EN, sky) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-secondary text-on-secondary nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">EN</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">look into</span>
+        </button>
+
+        <!-- 10: tenggat (ID, white) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-surface text-on-surface nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-surface-variant">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">ID</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">tenggat</span>
+        </button>
+
+        <!-- 11: rarely (EN, sky) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-secondary text-on-secondary nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">EN</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">rarely</span>
+        </button>
+
+        <!-- 12: menyelidiki (ID, white) -->
+        <button type="button" class="min-h-[112px] p-gutter-md bg-surface text-on-surface nb-card rounded nb-btn flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-surface-variant">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">ID</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">menyelidiki</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Finish Panel ("Rekor baru!") -->
+    <section aria-label="Pratinjau panel selesai Match Pairs" class="max-w-[640px] mx-auto w-full flex flex-col gap-gutter-sm">
+      <span class="self-start px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface-variant border-2 border-outline rounded-sm font-mono text-mono-sm" data-design-text-token="mono-sm">
+        State Selesai
+      </span>
+
+      <article class="bg-surface text-on-surface border-[3px] border-outline rounded nb-shadow-active p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-label text-label-lg uppercase nb-shadow" data-design-text-token="label-lg">
+          <i data-lucide="sparkles" aria-hidden="true" class="w-4 h-4"></i>
+          Rekor baru!
+        </span>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Semua Pasangan Cocok!</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Kamu mengalahkan rekor sebelumnya (00:41) dengan 6 pasangan selesai.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md w-full">
+          <div class="bg-primary text-on-primary border-2 border-outline rounded p-gutter-md flex flex-col items-center gap-gutter-xs">
+            <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">00:34</span>
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Waktu Akhir</span>
+          </div>
+          <div class="bg-success text-on-success border-2 border-outline rounded p-gutter-md flex flex-col items-center gap-gutter-xs">
+            <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">+90</span>
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">XP Didapat</span>
+          </div>
+          <div class="bg-surface-variant border-2 border-outline rounded p-gutter-md flex flex-col items-center gap-gutter-xs">
+            <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">1</span>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Kesalahan</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-11 px-gutter-lg bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-surface-variant">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Kembali ke Lobi</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-11 px-gutter-lg bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm uppercase hover:bg-primary/90">
+            <i data-lucide="rotate-ccw" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Main Lagi</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+
+
+</body></html>

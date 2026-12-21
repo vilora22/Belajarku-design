@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarKu — Papan Kanban</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFE600',
+        'on-primary': '#000000',
+        'secondary': '#38BDF8',
+        'on-secondary': '#000000',
+        'tertiary': '#FF90E8',
+        'on-tertiary': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'background': '#FFFDF5',
+        'on-background': '#000000',
+        'surface-variant': '#F4F1EA',
+        'on-surface-variant': '#3F3F46',
+        'outline': '#000000',
+        'outline-muted': '#A1A1AA',
+        'success': '#A3E635',
+        'on-success': '#000000',
+        'danger': '#FF6B6B',
+        'on-danger': '#000000',
+        'warning': '#FB923C',
+        'on-warning': '#000000',
+        'notes': '#C084FC',
+        'on-notes': '#000000',
+        'snackbar': '#000000',
+        'on-snackbar': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'button': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    .nb-dot-bg {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#00000024 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .nb-card {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-card-dragged {
+      border: 3px solid #000000;
+      box-shadow: 8px 8px 0 #000000;
+      transform: rotate(2deg);
+    }
+    .nb-shadow {
+      box-shadow: 4px 4px 0 #000000;
+    }
+    .nb-shadow-active {
+      box-shadow: 6px 6px 0 #000000;
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .nb-header-border {
+      border-bottom: 3px solid #000000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nb-btn, .nb-card-dragged, * { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="nb-dot-bg text-on-background font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- APP SHELL: Persistent Header (72px) -->
+  <header class="bg-surface nb-header-border sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl min-h-[72px] flex flex-wrap items-center justify-between gap-gutter-base py-gutter-sm">
+      <!-- Brand Logo -->
+      <a href="#dashboard" class="flex items-center gap-gutter-md group">
+        <div class="w-10 h-10 bg-primary border-2 border-outline rounded-button nb-shadow flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-on-primary"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md leading-none" data-design-text-token="headline-md">BelajarKu</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Senin, 21 Des 2026</span>
+        </div>
+      </a>
+
+      <!-- Right Status & Utilities -->
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <!-- Streak Badge -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm font-mono nb-shadow">
+          <i data-lucide="flame" aria-hidden="true" class="w-4 h-4"></i>
+          <span class="font-mono text-mono-md" data-design-text-token="mono-md">7 hari</span>
+        </span>
+
+        <!-- Level & XP Bar -->
+        <div class="flex items-center gap-gutter-md bg-surface border-2 border-outline rounded-button px-gutter-md py-gutter-xs nb-shadow">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm leading-none tabular-nums" data-design-text-token="mono-sm">Level 4 · 1240 XP</span>
+            <div class="w-32 h-2.5 bg-surface-variant border-2 border-outline rounded-sm overflow-hidden">
+              <div class="h-full bg-primary w-3/4 border-r-2 border-outline"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mute Button -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bisukan suara" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="volume-2" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Settings Button -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pengaturan" class="w-11 h-11 bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center hover:bg-surface-variant">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP SHELL: 5 Sticker Navigation Tabs -->
+  <nav aria-label="Navigasi utama" class="max-w-[1200px] mx-auto px-gutter-xl pt-gutter-xl pb-gutter-base">
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" class="flex flex-wrap items-center gap-gutter-md">
+      <button role="tab" aria-selected="true" tabindex="0" class="h-11 px-gutter-base bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow-active nb-btn inline-flex items-center gap-gutter-sm font-label">
+        <i data-lucide="layout-dashboard" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard &amp; To-Do</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="book-open" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Kosakata &amp; SRS</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="gamepad-2" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Game Zone</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="notebook-pen" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Materi &amp; Note</span>
+      </button>
+
+      <button role="tab" aria-selected="false" tabindex="-1" class="h-11 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center gap-gutter-sm font-label hover:bg-surface-variant">
+        <i data-lucide="bar-chart-3" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Statistik</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT (1200px max, full width Kanban) -->
+  <main class="max-w-[1200px] mx-auto px-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+    <!-- 1. Full-width Sky Backup Banner -->
+    <section aria-label="Pengingat cadangan data" class="bg-secondary text-on-secondary nb-card rounded px-gutter-lg py-gutter-base flex flex-wrap items-center justify-between gap-gutter-base">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 bg-surface border-2 border-outline rounded-button flex items-center justify-center shrink-0">
+          <i data-lucide="hard-drive-download" class="w-5 h-5 text-on-surface"></i>
+        </div>
+        <p class="font-headline text-title-md" data-design-text-token="title-md">
+          Cadangan terakhir 9 hari lalu — simpan data lokal ke file JSON agar tetap aman.
+        </p>
+      </div>
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-11 px-gutter-lg bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center gap-gutter-sm font-label uppercase shrink-0">
+        <i data-lucide="download" aria-hidden="true" class="w-4 h-4"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Ekspor Sekarang</span>
+      </button>
+    </section>
+
+    <!-- Quick Add + Filters + Toolbar (Full Width) -->
+    <section class="flex flex-col gap-gutter-lg" aria-label="Kontrol Papan Kanban">
+      <!-- Quick Add Form -->
+      <form class="bg-surface nb-card rounded p-gutter-lg flex flex-col gap-gutter-sm" onsubmit="return false;">
+        <label for="quick-add-input" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">
+          Tambah Tugas Cepat
+        </label>
+        <div class="flex flex-col sm:flex-row gap-gutter-md">
+          <input id="quick-add-input" type="text" placeholder="Tulis tugas baru, lalu tekan Enter" class="h-12 flex-1 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="h-12 px-gutter-xl bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center gap-gutter-sm font-label uppercase shrink-0">
+            <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Filter Tabs & View Toggle (Kanban Active) -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div role="tablist" aria-label="Filter status tugas" class="flex flex-wrap gap-gutter-sm">
+          <button role="tab" aria-selected="true" class="h-10 px-gutter-base bg-primary text-on-primary border-2 border-outline rounded-button nb-shadow nb-btn font-label">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Semua (6)</span>
+          </button>
+          <button role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-btn font-label hover:bg-surface-variant">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Hari Ini</span>
+          </button>
+          <button role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-btn font-label hover:bg-surface-variant">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Mendatang</span>
+          </button>
+          <button role="tab" aria-selected="false" class="h-10 px-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button nb-btn font-label hover:bg-surface-variant">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Selesai</span>
+          </button>
+        </div>
+
+        <!-- Toggle List / Kanban (Kanban Active) -->
+        <div class="inline-flex border-2 border-outline rounded-button overflow-hidden nb-shadow" role="group" aria-label="Mode tampilan">
+          <button type="button" aria-pressed="false" class="h-10 px-gutter-md bg-surface text-on-surface inline-flex items-center gap-gutter-xs font-label border-r-2 border-outline hover:bg-surface-variant">
+            <i data-lucide="list" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">List</span>
+          </button>
+          <button type="button" aria-pressed="true" class="h-10 px-gutter-md bg-primary text-on-primary inline-flex items-center gap-gutter-xs font-label">
+            <i data-lucide="kanban" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Kanban</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md">
+        <div class="sm:col-span-5 relative flex items-center">
+          <span aria-hidden="true" class="absolute left-3 text-on-surface pointer-events-none">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </span>
+          <input type="search" aria-label="Cari tugas" placeholder="Cari tugas..." class="h-11 w-full pl-10 pr-gutter-base bg-surface text-on-surface border-2 border-outline rounded-button font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+        </div>
+
+        <div class="sm:col-span-7 flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" class="h-11 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button inline-flex items-center gap-gutter-xs font-label hover:bg-surface-variant">
+            <i data-lucide="tag" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tag</span>
+            <i data-lucide="chevron-down" aria-hidden="true" class="w-4 h-4"></i>
+          </button>
+          <button type="button" class="h-11 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button inline-flex items-center gap-gutter-xs font-label hover:bg-surface-variant">
+            <i data-lucide="flag" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Prioritas</span>
+            <i data-lucide="chevron-down" aria-hidden="true" class="w-4 h-4"></i>
+          </button>
+          <button type="button" class="h-11 px-gutter-md bg-surface text-on-surface border-2 border-outline rounded-button inline-flex items-center gap-gutter-xs font-label hover:bg-surface-variant ml-auto">
+            <i data-lucide="arrow-up-down" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Urutkan: Deadline</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-COLUMN KANBAN BOARD -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-start" aria-label="Papan Kanban">
+
+      <!-- COLUMN 1: Akan Dikerjakan (3) — White Header -->
+      <div class="bg-surface-variant nb-card rounded overflow-hidden flex flex-col">
+        <header class="bg-surface text-on-surface px-gutter-lg py-gutter-base border-b-[3px] border-outline flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Akan Dikerjakan</h2>
+          <span class="px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+        </header>
+
+        <div class="p-gutter-base flex flex-col gap-gutter-base">
+          <!-- Card 1: Kumpulkan laporan praktikum -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded p-gutter-base flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">Kumpulkan laporan praktikum</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-danger text-on-danger border-2 border-outline rounded-sm shrink-0">
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">TERLAMBAT</span>
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-danger text-on-danger border-2 border-outline rounded-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Mendesak</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <i data-lucide="calendar" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                20 Des 23:59
+              </span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Kuliah</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 2: Rapikan catatan kuliah -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded p-gutter-base flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md" data-design-text-token="title-md">Rapikan catatan kuliah</h3>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Rendah</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <i data-lucide="calendar" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                23 Des
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 3: Latihan listening 15 menit -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded p-gutter-base flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md" data-design-text-token="title-md">Latihan listening 15 menit</h3>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Sedang</span>
+              </span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">English</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- + Tambah button at bottom of first column -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-11 w-full bg-surface text-on-surface border-2 border-outline rounded-button nb-shadow nb-btn inline-flex items-center justify-center gap-gutter-sm font-label uppercase">
+            <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: Sedang Jalan (2) — Yellow Header -->
+      <div class="bg-surface-variant nb-card rounded overflow-hidden flex flex-col">
+        <header class="bg-primary text-on-primary px-gutter-lg py-gutter-base border-b-[3px] border-outline flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Sedang Jalan</h2>
+          <span class="px-gutter-sm py-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-sm font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+        </header>
+
+        <div class="p-gutter-base flex flex-col gap-gutter-base">
+          <!-- Card 1: Review 10 kata Business (Pinned) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface nb-card rounded overflow-hidden flex items-stretch">
+            <div class="w-2 bg-primary border-r-2 border-outline shrink-0" aria-hidden="true"></div>
+            <div class="flex-1 p-gutter-base flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <h3 class="font-headline text-title-md" data-design-text-token="title-md">Review 10 kata Business</h3>
+                <i data-lucide="pin" aria-hidden="true" class="w-4 h-4 shrink-0 text-on-surface"></i>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning text-on-warning border-2 border-outline rounded-sm">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Tinggi</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                  <i data-lucide="clock" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  Hari ini 19:00
+                </span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-secondary text-on-secondary border-2 border-outline rounded-sm">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">English</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 (Dragged State): Baca bab Passive Voice (rotated 2deg, 8px shadow) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" aria-label="Kartu sedang digeser: Baca bab Passive Voice" class="bg-surface text-on-surface nb-card-dragged rounded p-gutter-base flex flex-col gap-gutter-sm relative z-10 cursor-grabbing">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">Baca bab Passive Voice</h3>
+              <i data-lucide="grip-vertical" aria-hidden="true" class="w-4 h-4 shrink-0 text-on-surface"></i>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-primary text-on-primary border-2 border-outline rounded-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Sedang</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-variant text-on-surface border-2 border-outline rounded-sm font-mono tabular-nums">
+                <i data-lucide="check-square" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2/4</span>
+              </span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-notes text-on-notes border-2 border-outline rounded-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Grammar</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: Selesai (1) — Lime Header -->
+      <div class="bg-surface-variant nb-card rounded overflow-hidden flex flex-col">
+        <header class="bg-success text-on-success px-gutter-lg py-gutter-base border-b-[3px] border-outline flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Selesai</h2>
+          <span class="px-gutter-sm py-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-sm font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+        </header>
+
+        <div class="p-gutter-base flex flex-col gap-gutter-base">
+          <!-- Dashed drop placeholder in target column -->
+          <div aria-label="Area lepas kartu" class="border-2 border-dashed border-outline rounded p-gutter-base bg-surface flex items-center justify-center gap-gutter-sm min-h-[84px]">
+            <i data-lucide="arrow-down-to-line" aria-hidden="true" class="w-4 h-4 text-on-surface-variant"></i>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Lepas di sini</span>
+          </div>
+
+          <!-- Completed Card: Bayar iuran kelas -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-success text-on-success nb-card rounded p-gutter-base flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md line-through" data-design-text-token="title-md">Bayar iuran kelas</h3>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-sm shrink-0">
+                <i data-lucide="check" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Selesai</span>
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+10 XP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+</body></html>
